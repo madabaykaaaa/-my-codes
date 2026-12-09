@@ -1,0 +1,21 @@
+import java.util.HashSet;
+import java.util.Set;
+
+class Solution<T> {
+    public static <T> Set<T> symmetricDifference(
+            Set<? extends T> set1,
+            Set<? extends T> set2) {
+
+        Set<T> result = new HashSet<>();
+        result.addAll(set1);
+        result.addAll(set2);
+
+        Set<T> common = new HashSet<>();
+        common.addAll(set1);
+        common.retainAll(set2);
+
+        result.removeAll(common);
+
+        return result;
+    }
+}
