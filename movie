@@ -1,0 +1,53 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Comparator;
+
+public class MovieCollection {
+    private List<Movie> movies = new ArrayList<>();
+    public void addMovie(Movie m) {
+        movies.add(m);
+    }
+
+    public void printMovie() {
+        for (Movie m : movies) {
+            System.out.println(m);
+        }
+    }
+
+    public void removeMovie(String title) {
+        boolean removed = movies.removeIf(m -> m.getTittle().equals(title));
+        if (removed) {
+            System.out.println("Фильм удалён");
+        } else {
+            System.out.println("Фильм не найден");
+        }
+    }
+
+    public List<Movie> findByYear(int year) {
+        List<Movie> result = new ArrayList<>();
+
+        for (Movie m : movies) {
+            if (m.getYear() == year) {
+                result.add(m);
+            }
+        }
+        return result;
+    }
+
+    public Movie findNewestMovie() {
+        if (movies.isEmpty()) {
+            return null;
+        }
+        Movie newest = movies.get(0);
+        for (Movie m : movies) {
+            if (m.getYear() > newest.getYear()) {
+                newest = m;
+            }
+        }
+        return newest;
+    }
+
+    public void sortByYear() {
+        movies.sort(Comparator.comparingInt(Movie::getYear));
+    }
+}
