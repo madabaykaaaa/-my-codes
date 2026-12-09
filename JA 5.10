@@ -1,0 +1,29 @@
+import java.io.IOException;
+import java.io.Reader;
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public static Map<String, Long> getSalesMap(Reader reader) {
+
+        Map<String, Long> result = new HashMap<>();
+        BufferedReader br = new BufferedReader(reader);
+
+        try {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split("\\s+");
+
+                String name = parts[0];
+                long sales = Long.parseLong(parts[1]);
+
+                result.merge(name, sales, Long::sum);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        return result;
+    }
+}
