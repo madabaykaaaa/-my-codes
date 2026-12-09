@@ -1,0 +1,24 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class Solution {
+    public static String evenSequence() {
+
+        Scanner scanner = new Scanner(System.in);
+        List<Integer> numbers = new ArrayList<>();
+
+        while (scanner.hasNextInt()) {
+            numbers.add(scanner.nextInt());
+        }
+        StringBuilder result = new StringBuilder();
+
+        for (int i = numbers.size() - 1; i >= 0; i--) {
+            if (i % 2 != 0) {
+                result.append(numbers.get(i)).append(" ");
+            }
+        }
+        return result.toString();
+
+    }
+}
